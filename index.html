@@ -1136,5 +1136,34 @@ window.addEventListener('resize', () => {
     window.addEventListener('resize', loadDesktopForm, { passive: true });
   })();
 </script>
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a'); if(!a || !window.gtag) return;
+  var h = a.getAttribute('href') || '';
+  if (h === '#waiting-list') {
+    gtag('event','waitlist_click');
+  } else if (h.indexOf('docs.google.com/forms') > -1 || h.indexOf('forms.gle') > -1) {
+    gtag('event','form_start');
+  } else if (h.indexOf('tel:') === 0) {
+    gtag('event','phone_click');
+  } else if (h.indexOf('mailto:') === 0) {
+    gtag('event','email_click');
+  }
+});
+</script>
+<script>
+(function(){
+  var f = document.querySelector('iframe[data-google-form-src]');
+  if(!f) return;
+  var n = 0;
+  f.addEventListener('load', function(){
+    if((f.getAttribute('src') || '').indexOf('docs.google.com/forms') === -1) return;
+    n++;
+    if(n === 2 && window.gtag){
+      gtag('event','generate_lead',{method:'waitlist_form_submit'});
+    }
+  });
+})();
+</script>
 </body>
 </html>
